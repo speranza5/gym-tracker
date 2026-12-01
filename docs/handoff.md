@@ -192,3 +192,7 @@ completo):
 ## Reconciliación E01 — 2026-12-01
 
 Contexto y discrepancias registradas en [project-context.md](project-context.md). La documentación de despliegue anterior es un antecedente, no una verificación actual del dashboard. Esta rama contiene documentación; no implica despliegue ni instalación de agentes.
+
+## E02 — 2026-12-01
+
+Core Spec Kit 1.4.5 instalado con eventos desactivados; constitución 1.0.0 y developer configurados. Detección y continuidad comprobadas en CLI nuevo. Ver [registro](installation-record.md) y [estado de célula](cell-status.md). Próximo paso: CELL-001 en E03; sin ejecución del Dev ni cambios de aplicación todavía.

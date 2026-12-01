@@ -27,7 +27,7 @@ El resto son lectura on-demand.
 ```
 src/components/  → UI pura. NO accede a Supabase ni tiene reglas de negocio.
 src/hooks/       → estado React y orquestación (cuándo leer/guardar).
-src/domain/      → funciones puras de negocio. Sin dependencias externas.
+src/domain/      → funciones puras de negocio. Sin UI/infraestructura; Zod permitido.
 src/utils/       → transporte y helpers (Excel, Supabase, storage).
 netlify/functions/ → la API REST. No valida "a mano" lo que valida el dominio.
 ```
@@ -81,4 +81,4 @@ alternativas y motivo. Cuando cambie el estado del proyecto, actualizá
 
 ## Piloto product-cell
 
-Contexto verificado: [docs/project-context.md](docs/project-context.md). Restricciones: [docs/constraints.md](docs/constraints.md). Primer tweak preparado, sin implementar: [docs/tasks/CELL-001.md](docs/tasks/CELL-001.md). Spec Kit aún no instalado; E02 es el próximo paso del método.
+Contexto verificado: [docs/project-context.md](docs/project-context.md). Restricciones: [docs/constraints.md](docs/constraints.md). Primer tweak preparado, sin implementar: [docs/tasks/CELL-001.md](docs/tasks/CELL-001.md). Core Spec Kit v1.4.5 instalado. Al iniciar leer docs/cell-status.md y la constitución .specify/memory/constitution.md; consultar solo constraints/artefactos pertinentes. No repetir fases de Spec Kit ya resueltas. Roles bajo demanda; el developer recibe tarea, versión, archivos, límites y aceptación. Los agentes no alteran aceptación ni el estado global: devuelven evidencia al coordinador. Registrar métricas observables, sin afirmar modelos ejecutados por su configuración.

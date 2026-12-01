@@ -5,12 +5,12 @@ id: CELL-001
 mode: tweak
 product_stage: mantenimiento de la experiencia existente (etapas 1–17)
 roadmap_stage: null
-status: ready_for_pilot_after_E02
+status: ready
 next_role: developer
 risk: low
 spec_version: 1
 implementation_ref: null
-blocked_by: [E02]
+blocked_by: []
 ```
 
 ## Problema y alcance
@@ -41,3 +41,5 @@ Implementar atributos semánticos en el track existente. No agregar una segunda 
 ## Estado y evidencia
 
 2026-12-01: preparado por inspección de ProgressBar.jsx en base 552c5da. No implementado ni probado. E02 pendiente. Sin tokens de ejecución disponibles: no inventar ceros en métricas. El coordinador puede ejecutar o delegar con este contrato; revisión proporcional, sin ronda PM/Tech Lead obligatoria.
+
+2026-12-01, cierre E02: core y developer detectados en sesión nueva; listo para ejecución E03. El modelo Dev aún no fue ejecutado.
