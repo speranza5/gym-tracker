@@ -28,10 +28,7 @@ frontend.
   [`README.md`](../README.md#cómo-desplegarlo)). Si estás retomando este
   proyecto, igual arrancá con `git status` para confirmar que sigue así —
   esta sección puede quedar desactualizada.
-- **Sin tests automatizados** (ni unitarios ni de integración). Toda la
-  verificación hecha hasta ahora fue manual: `npm run lint`, `npm run
-  build`, y pruebas con `curl` contra `netlify dev` (local) y contra
-  producción.
+- **Tests de dominio existentes:** `src/domain/routine.test.js`, vía `npm test`. En E01 se comprobó su existencia, no su ejecución; lint/build tampoco ejecutados en esta revisión documental.
 - **`gym-tracker-mcp` (repo separado) ya existe y está deployado**, tanto
   local (stdio) como remoto (`https://gym-tracker-mcp.netlify.app/mcp`,
   OAuth 2.1 + DCR con login real de Google). Este repo (`gym-tracker`)
@@ -46,7 +43,7 @@ frontend.
 | Checklist diaria + reseteo automático por día | ✅ | `src/hooks/useProgress.js` |
 | Historial de racha (días al 100%) | ✅ | `src/hooks/useProgress.js` (tabla `history`) |
 | Vista Lista y vista Foco | ✅ | `src/components/ExerciseList.jsx`, `FocusView.jsx` |
-| Login opcional con Google (Supabase Auth) | ✅ | `src/hooks/useAuth.js`, `src/components/AuthButton.jsx` |
+| Login obligatorio con Google (Supabase Auth) | ✅ | `src/hooks/useAuth.js`, `src/components/AuthButton.jsx` |
 | Sync de rutina/progreso/historial en la nube | ✅ | `src/utils/cloudSync.js` |
 | Menú lateral (drawer) | ✅ | `src/components/SideMenu.jsx` |
 | **Open Tracker — `GET /api/v1/routine`** | ✅ | `netlify/functions/routine.js` |
@@ -74,7 +71,7 @@ frontend.
 
 - Migrar el frontend para que consuma su propia API en vez de hablar
   directo con Supabase (ver decisión 9 en `decisions.md`).
-- Tests automatizados (no hay ninguno todavía).
+- Ampliar cobertura donde el riesgo lo justifique; ya existe una suite de rutina.
 
 Detalle de visión y orden esperado en [`roadmap.md`](./roadmap.md).
 
@@ -83,7 +80,7 @@ Detalle de visión y orden esperado en [`roadmap.md`](./roadmap.md).
 Resumen — el detalle completo con alternativas y motivos está en
 [`decisions.md`](./decisions.md):
 
-1. Login opcional, nunca gate de acceso.
+1. Login obligatorio para acceder a la app; ADR #16 sustituye la #1. Landing pública sin sesión.
 2. `localStorage` es la fuente de verdad inmediata; Supabase es destino de
    sync, nunca bloqueante.
 3. Al loguearse en un dispositivo nuevo, la nube gana sobre el local.
@@ -152,7 +149,7 @@ Resumen — el detalle completo con alternativas y motivos está en
 
 ## Deuda técnica conocida
 
-- **Sin tests.**
+- **Cobertura parcial:** suite de rutina existente; no asumir pruebas de UI/integración.
 - **Dos caminos de escritura a la tabla `routines`** (frontend vía RLS, API
   vía service role) — aceptado como trade-off (decisión 9), pero es
   duplicación de *código de acceso a datos* (no de lógica de dominio).
@@ -163,10 +160,7 @@ Resumen — el detalle completo con alternativas y motivos está en
   Etapa 6).
 - **Rate limiting simple** (ventana fija, no sliding window) — puede
   permitir ráfagas de hasta 2x el límite justo en el borde de una ventana.
-- **`src/domain/routine.js` se reescribió con Zod sin tests automatizados
-  como red de seguridad** — se verificó manualmente con casos puntuales
-  (ver `decisions.md` #11), pero un cambio futuro a esos schemas debería
-  ir acompañado de, como mínimo, agregar los tests que todavía no existen.
+- La suite actual de rutina debe contrastarse con los casos de cualquier cambio de dominio.
 - **`@scalar/api-reference-react` trae dependencias de Vue** (es un
   detalle interno de cómo está implementado Scalar, no una decisión de
   este proyecto) — inflan `node_modules` pero no el bundle del navegador
@@ -182,8 +176,8 @@ Resumen — el detalle completo con alternativas y motivos está en
 En orden sugerido (ver [`roadmap.md`](./roadmap.md) para el marco
 completo):
 
-1. Evaluar agregar tests mínimos para `src/domain/routine.js` (es la pieza
-   más crítica y más fácil de testear por ser funciones puras).
+1. Continuar E02 del piloto product-cell; después ejecutar CELL-001 con evidencia.
+   Ver `project-context.md` y `tasks/CELL-001.md`.
 2. Implementar `validate`/`summary` en `gym-tracker-mcp` (los endpoints ya
    existen acá desde la Etapa 6).
 3. Confirmar en el dashboard de Supabase que
@@ -194,3 +188,11 @@ completo):
 **Antes de encarar cualquier cambio grande:** seguí el proceso descrito en
 [`CONTRIBUTING_AI.md`](./CONTRIBUTING_AI.md#cómo-proponer-cambios-grandes)
 — analizar, explicar alternativas, recomendar una, recién ahí implementar.
+
+## Reconciliación E01 — 2026-12-01
+
+Contexto y discrepancias registradas en [project-context.md](project-context.md). La documentación de despliegue anterior es un antecedente, no una verificación actual del dashboard. Esta rama contiene documentación; no implica despliegue ni instalación de agentes.
+
+## E02 — 2026-12-01
+
+Core Spec Kit 1.4.5 instalado con eventos desactivados; constitución 1.0.0 y developer configurados. Detección y continuidad comprobadas en CLI nuevo. Ver [registro](installation-record.md) y [estado de célula](cell-status.md). Próximo paso: CELL-001 en E03; sin ejecución del Dev ni cambios de aplicación todavía.
