@@ -14,8 +14,8 @@
   reviertas sin una razón concreta y documentada.
 - **Evitar sobreingeniería.** No construyas abstracciones para casos que
   no existen todavía. Los endpoints `summary`/`validate` de Open Tracker,
-  por ejemplo, están *documentados* como intención pero deliberadamente
-  **no implementados** hasta que haya un consumidor real que los necesite.
+  ya están implementados en `netlify/functions/routine-summary.js` y
+  `routine-validate.js`. Para futuras capacidades, exigir una necesidad concreta.
 - **Favorecer composición sobre duplicación.** Si dos transportes (Excel,
   API, futuro MCP) necesitan la misma regla, esa regla va en
   `src/domain/`, y ambos la llaman — no se reescribe.
@@ -57,7 +57,7 @@
   principal. No crear subcarpetas "por si acaso": solo cuando una feature
   ya tiene 3+ componentes propios.
 - `src/hooks/` — estado de React y orquestación (cuándo leer/guardar).
-- `src/domain/` — funciones puras de negocio, sin dependencias externas.
+- `src/domain/` — funciones puras de negocio, sin dependencias de UI ni infraestructura; Zod es una dependencia existente.
 - `src/utils/` — adaptadores de transporte/infraestructura (Excel,
   Supabase desde el navegador, `localStorage`, API Keys).
 - `src/lib/` — clientes de terceros configurados (hoy: `supabaseClient.js`).
